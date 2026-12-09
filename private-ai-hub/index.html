@@ -203,6 +203,30 @@ form .btn{grid-column:1/-1;width:100%}
 footer{padding:30px 0 44px;color:var(--muted);font-size:14px;text-align:center}
 footer a{color:var(--green-d);font-weight:700}
 
+/* demo video */
+.demo{background:#0B1F14;color:#fff}
+.demo h2{color:#5BEA92}
+.demo .lede{color:rgba(255,255,255,.8)}
+.demo .kicker{color:#FFA066}.demo .kicker::before{background:var(--orange)}
+.demo-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:24px;align-items:start}
+.player{position:relative;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.15));border:0;cursor:pointer;color:#fff;font:800 16px "Be Vietnam Pro",sans-serif}
+.play span{display:flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:999px;background:var(--orange);box-shadow:var(--shadow-o);transition:transform .2s}
+.play:hover span{transform:scale(1.05)}
+.play i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.play i::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--orange);margin-left:4px}
+.play[hidden]{display:none}
+.vnote{margin-top:12px;font-size:13px;color:rgba(255,255,255,.55)}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chapters button{width:100%;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;text-align:left;padding:11px 14px;border-radius:14px;border:0;background:rgba(255,255,255,.05);color:rgba(255,255,255,.82);font:600 14.5px/1.4 "Be Vietnam Pro",sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:background .2s}
+.chapters button:hover{background:rgba(255,255,255,.1)}
+.chapters time{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-weight:700;color:#5BEA92;padding-top:2px}
+.chapters button[aria-current="true"]{background:rgba(91,234,146,.16);color:#fff}
+.chapters button[aria-current="true"] time{color:#FFA066}
+.chapters button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:var(--orange)}
+@media (max-width:960px){.demo-grid{grid-template-columns:1fr}.chapters{grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.chapters li{scroll-snap-align:start}}
+
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -219,6 +243,7 @@ footer a{color:var(--green-d);font-weight:700}
     <div class="nav">
       <a class="brand" href="../"><i aria-hidden="true"></i>A1demy <small>× FirstCom Digital</small></a>
       <ul>
+        <li><a href="#demo">Xem demo</a></li>
         <li><a href="#van-de">Vấn đề</a></li>
         <li><a href="#giai-phap">3 trụ cột</a></li>
         <li><a href="#lo-trinh">Lộ trình 90 ngày</a></li>
@@ -238,7 +263,7 @@ footer a{color:var(--green-d);font-weight:700}
         <span class="badge"><span class="dot"></span>Private AI Hub cho doanh nghiệp</span>
         <h1>Hệ thống AI riêng của công ty, <b>dữ liệu không rời server.</b></h1>
         <p class="lede">A1demy và FirstCom Digital dựng hạ tầng AI nội bộ, đội agent chuyên từng việc và đào tạo đội ngũ làm cùng AI. Chuyển giao trong 90 ngày, đội của anh chị tự vận hành.</p>
-        <div class="ctas"><a class="btn btn-orange" href="#dang-ky">Đặt lịch khảo sát và demo</a><a class="btn btn-line" href="#giai-phap">Xem kiến trúc</a></div>
+        <div class="ctas"><a class="btn btn-orange" href="#dang-ky">Đặt lịch khảo sát và demo</a><a class="btn btn-line" href="#demo">Xem demo 3 phút</a></div>
       </div>
 
       <div class="stack reveal" id="stack" aria-label="Sơ đồ ba lớp của Private AI Hub">
@@ -270,6 +295,37 @@ footer a{color:var(--green-d);font-weight:700}
       <div class="metric"><b>50–70%</b><span>Mục tiêu giảm việc trực chat và báo cáo tay</span></div>
       <div class="metric"><b>4 lớp</b><span>Bảo mật và phân quyền theo phòng ban</span></div>
       <div class="metric"><b>90 ngày</b><span>Từ dựng server đến đội ngũ tự vận hành</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Xem hệ thống chạy</span>
+      <h2>Một ngày của cỗ máy AI, xem trong 3 phút.</h2>
+      <p class="lede">Từ 6 giờ sáng khi cả team còn ngủ đến lúc tổng kết lãi lỗ cuối ngày: agent tự đọc dữ liệu, chọn hàng, làm creative, chấm đội quảng cáo, trả lời khách và rút bài học.</p>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="player">
+          <video id="eng" src="ai-engine.mp4" poster="ai-engine-poster.jpg" controls preload="metadata" playsinline aria-label="Video demo cỗ máy AI Engine, 3 phút"></video>
+          <button class="play" id="engPlay" type="button" aria-label="Phát video demo 3 phút"><span><i></i>Xem demo 3 phút</span></button>
+        </div>
+        <p class="vnote">Mô phỏng giao diện, số liệu minh họa, ảnh thật đã làm mờ.</p>
+      </div>
+      <ol class="chapters" id="chap">
+        <li><button type="button" data-t="0"><time>00:00</time><span>6 giờ sáng, cả team còn ngủ</span></button></li>
+        <li><button type="button" data-t="7"><time>00:07</time><span>10 agent tự khởi động, đọc dữ liệu thật</span></button></li>
+        <li><button type="button" data-t="37"><time>00:37</time><span>Chọn hàng bằng lịch sử lãi lỗ của chính shop</span></button></li>
+        <li><button type="button" data-t="52"><time>00:52</time><span>Soát web theo hành trình mua của khách</span></button></li>
+        <li><button type="button" data-t="68"><time>01:08</time><span>Lô 24 video, 6 hook, đo bằng đơn thật</span></button></li>
+        <li><button type="button" data-t="98"><time>01:38</time><span>Chấm cả đội 38 người chạy quảng cáo</span></button></li>
+        <li><button type="button" data-t="128"><time>02:08</time><span>CSKH tự trả lời, dữ liệu chảy ngược về web</span></button></li>
+        <li><button type="button" data-t="142"><time>02:22</time><span>Soát tài khoản, dòng tiền mỗi 15 phút</span></button></li>
+        <li><button type="button" data-t="155"><time>02:35</time><span>Cuối ngày quyết bằng lãi thật</span></button></li>
+        <li><button type="button" data-t="170"><time>02:50</time><span>Bài học hôm nay thành luật của ngày mai</span></button></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -447,6 +503,21 @@ onView(document.getElementById('road'),function(){document.getElementById('road'
 
 /* package buttons prefill */
 document.querySelectorAll('[data-pkg]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('goi').value=a.dataset.pkg})});
+
+/* demo video chapters */
+(function(){
+  var last=-1,v=document.getElementById('eng'),pb=document.getElementById('engPlay'),btns=[].slice.call(document.querySelectorAll('#chap button')),ts=btns.map(function(b){return +b.dataset.t});
+  function play(){pb.hidden=true;v.play().catch(function(){})}
+  pb.addEventListener('click',play);
+  v.addEventListener('play',function(){pb.hidden=true});
+  btns.forEach(function(b){b.addEventListener('click',function(){v.currentTime=+b.dataset.t;play()})});
+  v.addEventListener('timeupdate',function(){
+    var t=v.currentTime,dur=v.duration||192,i=0;for(var k=0;k<ts.length;k++)if(t>=ts[k])i=k;
+    var end=i+1<ts.length?ts[i+1]:dur;
+    btns.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false');b.style.setProperty('--p',k<i?1:k===i?Math.min(1,(t-ts[i])/(end-ts[i])):0)});
+    if(i!==last){last=i;var ol=document.getElementById('chap');if(ol.scrollWidth>ol.clientWidth){ol.scrollTo({left:btns[i].parentNode.offsetLeft-ol.offsetLeft,behavior:'smooth'})}}
+  });
+})();
 
 /* form: no server yet, open email with filled content */
 var form=document.getElementById('lead'),msg=document.getElementById('msg');
