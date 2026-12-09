@@ -190,6 +190,14 @@ header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50
 .flow i.h{background:#FFE9DA;color:var(--orange-d)}
 @media (max-width:960px){.orbit-wrap{grid-template-columns:1fr}.node{font-size:12px;padding:7px 11px}}
 
+.nav ul a.nav-new{color:var(--orange-d)}
+.hub-band{margin-top:26px;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:22px;background:#0B1F14;color:#fff;text-decoration:none;box-shadow:var(--shadow);transition:transform .25s}
+.hub-band:hover{transform:translateY(-3px)}
+.hb-tag{flex:none;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--orange);color:#fff}
+.hb-text{flex:1;font-size:15.5px;color:rgba(255,255,255,.85)}
+.hb-text b{font-family:Unbounded,sans-serif;font-weight:800;color:#5BEA92;margin-right:8px}
+.hb-go{flex:none;font-weight:800;color:#5BEA92}
+@media (max-width:720px){.hub-band{flex-wrap:wrap}.hb-go{width:100%}}
 /* cases */
 .case{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(72px,9vw,120px)}
 .case:last-child{margin-bottom:0}
@@ -357,6 +365,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:14px;text-align:center}
         <li><a href="#du-an">Dự án</a></li>
         <li><a href="#doi-tac">Đối tác</a></li>
         <li><a href="#chuong-trinh">Đào tạo</a></li>
+        <li><a href="private-ai-hub/" class="nav-new">Private AI Hub</a></li>
       </ul>
       <a class="btn btn-orange" href="#lien-he">Đặt lịch tư vấn</a>
     </div>
@@ -520,6 +529,11 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:14px;text-align:center}
         </ol>
       </article>
     </div>
+    <a class="hub-band" href="private-ai-hub/">
+      <span class="hb-tag">Mới</span>
+      <span class="hb-text"><b>Private AI Hub</b> Hệ thống AI riêng trên server công ty, dữ liệu không rời doanh nghiệp. Trọn gói từ 6,5 triệu.</span>
+      <span class="hb-go">Xem chi tiết ›</span>
+    </a>
   </div>
 </section>
 
